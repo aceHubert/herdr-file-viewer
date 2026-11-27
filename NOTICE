@@ -1,0 +1,6 @@
+herdr-file-viewer
+Copyright 2026 Wira Perdana
+
+This product is a mod for the Herdr app (https://herdr.dev). Its file
+reading, editor setup and syntax colors follow the "files" mod shipped with
+Herdr, licensed under the Apache License, Version 2.0.

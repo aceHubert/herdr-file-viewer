@@ -23,11 +23,11 @@ A Herdr mod that opens a file in its own tab, as large as a terminal. Depending 
 - The viewer opens in the last mode picked for that extension (Raw or Render). Edit is never remembered, so a file always opens read-only.
 - Shortcuts while a viewer has focus: ⌘E edit, ⌘R switch Raw and Render, ⌘S save, ⌘O open in the default app. They come from `keys.json` and apply only to this mod.
 - Images zoom with a trackpad pinch or the toolbar, from 5% to 800%. There are no zoom keys, because Herdr keeps ⌘=, ⌘− and ⌘0 for zooming the whole app. A small image stays centred; a large one scrolls to every edge.
-- ⋯ holds Open in default app, Show in Finder, Save (while editing) and Close. Open and Finder are local only.
+- ⋯ holds Open in default app, Show in Finder, Save (while editing) and Close. Show in Finder is local only.
 - Editing marks the tab `● name`. Save writes only if the file still holds what was opened. If someone (an agent, say) changed it meanwhile, the save is refused and the banner offers **Reload** (drop your edits) or **Save as conflict file** (`notes.conflict.md`, then `notes.conflict-2.md`). There is no overwrite-anyway. A deleted file offers only the conflict file.
 - Close with unsaved changes asks Save, Discard or Cancel. The tab bar's × and ⌘W close without asking, so the viewer keeps a draft every 3 seconds and when the tab closes. Reopening the file offers to restore it, with the same conflict rule if the file changed since.
 - Files over 400,000 characters show truncated and cannot be edited.
-- Text files on another machine (a space's `machine`) can be edited and saved too. Machines without `sh`, `base64` and a SHA-256 tool stay read-only, with a note in the toolbar. Remote images and binaries show the card.
+- Text files on another machine (a space's `machine`) can be edited and saved too. Machines without `sh`, `base64` and a SHA-256 tool stay read-only, with a note in the toolbar. Remote images and binaries show the card, and its **Open in default app** copies the file to `<appHome>/data/file-viewer/remote/<hash>/<name>` (`hc exec --on <machine> -- cat`, fresh on every open) and opens that copy, with a note that changes made there stay on this Mac.
 
 ## Built from
 

@@ -27,7 +27,7 @@ A Herdr mod that opens a file in its own tab, as large as a terminal. Depending 
 - Editing marks the tab `● name`. Save writes only if the file still holds what was opened. If someone (an agent, say) changed it meanwhile, the save is refused and the banner offers **Reload** (drop your edits) or **Save as conflict file** (`notes.conflict.md`, then `notes.conflict-2.md`). There is no overwrite-anyway. A deleted file offers only the conflict file.
 - Close with unsaved changes asks Save, Discard or Cancel. The tab bar's × and ⌘W close without asking, so the viewer keeps a draft every 3 seconds and when the tab closes. Reopening the file offers to restore it, with the same conflict rule if the file changed since.
 - Files over 400,000 characters show truncated and cannot be edited.
-- Text files on another machine (a space's `machine`) can be edited and saved too. Machines without `sh`, `base64` and a SHA-256 tool stay read-only, with a note in the toolbar. Remote images and binaries show the card, and its **Open in default app** copies the file to `<appHome>/data/file-viewer/remote/<hash>/<name>` (`hc exec --on <machine> -- cat`, fresh on every open) and opens that copy, with a note that changes made there stay on this Mac.
+- Text files on another machine (a space's `machine`) can be edited and saved too. Machines without `sh`, `base64` and a SHA-256 tool stay read-only, with a note in the toolbar. Remote images and binaries show the card, and its **Open in default app** copies the file to `<appHome>/data/file-viewer/remote/<hash>/<name>` (`hc exec --on <machine> -- cat`, fresh on every open) and opens that copy, with a note about syncing back. While the viewer tab stays open, each save to that copy goes back (K-261127-15): the viewer polls the copy's modification time and size every 2 s, waits 1 s for the app to finish writing, and sends the bytes through `hc exec -i` to `.<name>.herdr-tmp` beside the target. If the target still has the SHA-256 the copy had when downloaded, the temp file replaces it (permissions and symlinks kept, as in a text save); if not, it is written as `name.conflict.ext` and the target is left alone. The card shows the last result. Once the tab closes, saves stay on this Mac.
 
 ## Built from
 
@@ -65,4 +65,5 @@ A Herdr mod that opens a file in its own tab, as large as a terminal. Depending 
 - A pdf, docx or xlsx shows its card; ⌘O opens it in the default app; Show in Finder reveals it.
 - A png or jpg renders inside the tab and zooms with a pinch and − Fit +.
 - An unknown text file opens as raw text, an unknown binary as a card.
+- A remote pdf or png opened in the default app and saved there replaces the remote file; if the remote file changed meanwhile, the save lands as `name.conflict.ext` instead.
 - On a remote machine, editing and saving a text file works, and a save after an outside change is refused the same way.
